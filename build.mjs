@@ -247,5 +247,33 @@ await writeFile(
   path.join(output, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${siteOrigin}/</loc></url><url><loc>${siteOrigin}/manual/</loc></url><url><loc>${siteOrigin}/manual/en/</loc></url></urlset>\n`,
 );
+// ---- Cloudflare Workers Static Assets Build Output Specification (.cloudflare/output/v0)
+const cfOutputRoot = path.join(root, ".cloudflare", "output", "v0");
+const cfDefaultWorker = path.join(cfOutputRoot, "workers", "default");
+await rm(path.join(root, ".cloudflare", "output"), { recursive: true, force: true });
+await mkdir(cfDefaultWorker, { recursive: true });
+await writeFile(
+  path.join(cfOutputRoot, "config.json"),
+  JSON.stringify({ buildContext: { isPreview: false } }, null, 2) + "\n",
+);
+await writeFile(
+  path.join(cfDefaultWorker, "worker.config.json"),
+  JSON.stringify(
+    {
+      name: "maapetit-website",
+      compatibilityDate: "2026-10-31",
+      workersDev: true,
+      domains: ["maapetit.com", "www.maapetit.com"],
+      assets: {
+        htmlHandling: "auto-trailing-slash",
+        notFoundHandling: "404-page",
+      },
+    },
+    null,
+    2,
+  ) + "\n",
+);
+await cp(output, path.join(cfDefaultWorker, "assets"), { recursive: true });
+
 console.log(`Built homepage, zh manual (${zhHeadings} headings), en manual (${enHeadings} headings) → ${path.relative(root, output)}`);
 console.log(`Download: ${snapshot?.tag_name || "GitHub release list"}`);
