@@ -296,14 +296,18 @@ h2 { font: 600 clamp(27px, 3.3vw, 38px)/1.36 var(--font-serif); margin-top: 10px
 /* ---- Showcase ---- */
 .daily { padding: 88px 0 96px; }
 .daily__body { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.shot { min-width: 0; }
 .shot__tabs {
-  display: inline-flex; flex-wrap: wrap; gap: 5px;
-  padding: 5px; margin-bottom: 14px;
-  border: 1px solid var(--line); border-radius: 16px;
+  display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 3px;
+  max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  padding: 4px; margin-bottom: 14px;
+  border: 1px solid var(--line); border-radius: 999px;
   background: var(--paper-raised); box-shadow: var(--shadow-sm);
 }
+.shot__tabs::-webkit-scrollbar { display: none; }
 .shot__tab {
-  padding: 5px 13px; font-size: 13.5px; font-weight: 600;
+  flex: none; white-space: nowrap;
+  padding: 5px 12px; font-size: 13px; font-weight: 600;
   color: var(--ink-soft); border: 1px solid transparent; border-radius: 999px;
   background: transparent; cursor: pointer;
   transition: background-color .16s, color .16s, border-color .16s;

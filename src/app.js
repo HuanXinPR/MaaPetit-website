@@ -5,7 +5,7 @@ const themeButton = document.querySelector("[data-theme-toggle]");
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
 const previewImage = document.querySelector("[data-preview-image]");
-const previewCaption = document.querySelector("[data-preview-caption]");
+const previewCaption = document.querySelector("[data-preview-caption-text]");
 const previewTabs = [...document.querySelectorAll(".shot__tab")];
 const syncPreviewImage = () => {
   const active = previewTabs.find((tab) => tab.classList.contains("is-active"));
