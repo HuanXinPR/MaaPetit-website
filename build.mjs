@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,11 +70,21 @@ try {
 }
 await writeFile(path.join(output, "release.json"), `${JSON.stringify(snapshot, null, 2)}\n`);
 
+// ---- Content-hash cache buster for icon, CSS and JS
+const hashFiles = [
+  path.join(source, "resource", "icon.png"),
+  path.join(root, "src", "styles.css"),
+  path.join(root, "src", "app.js"),
+];
+const assetHasher = createHash("sha256");
+for (const file of hashFiles) assetHasher.update(await readFile(file));
+const assetVer = assetHasher.digest("hex").slice(0, 8);
+
 // ---- Shared chrome
 const icons = await readFile(path.join(root, "src", "icons.svg"), "utf8");
 const header = (activePage = "") => `<a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="site-header__inner">
-  <a class="brand" href="/" aria-label="MaaPetit 首页"><img src="/assets/icon.png" alt="" width="36" height="36"><span>MaaPetit</span></a>
+  <a class="brand" href="/" aria-label="MaaPetit 首页"><img src="/assets/icon.png?v=${assetVer}" alt="" width="36" height="36"><span>MaaPetit</span></a>
   <nav class="site-nav" aria-label="主导航">
     <a class="site-nav__wide" href="/#fishing">钓鱼</a>
     <a class="site-nav__wide" href="/#features">功能</a>
@@ -89,7 +100,7 @@ const header = (activePage = "") => `<a class="skip-link" href="#main">跳到正
 
 const footer = `<footer class="site-footer"><div class="wave wave--top" aria-hidden="true"></div><div class="wrap site-footer__inner">
   <div class="site-footer__brand">
-    <a class="site-footer__name" href="/">MaaPetit</a>
+    <a class="site-footer__name" href="/"><img src="/assets/icon.png?v=${assetVer}" alt="" width="30" height="30"><span>MaaPetit</span></a>
     <p>星布谷地这么大，把琐事交给小助手。</p>
   </div>
   <nav aria-label="项目"><h2>项目</h2><a href="${repo}">源码</a><a href="${releasesUrl}">发行版</a><a href="${repo}/issues">问题反馈</a><a href="/manual/">中文手册</a><a href="/manual/en/">English Manual</a></nav>
@@ -98,11 +109,11 @@ const footer = `<footer class="site-footer"><div class="wave wave--top" aria-hid
 
 const head = (title, description, url, lang = "zh-CN") => `<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">
-<meta name="theme-color" content="#f4f9fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121c23" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:image" content="${siteOrigin}/assets/icon.png"><meta property="og:url" content="${siteOrigin}${url}">
-<link rel="canonical" href="${siteOrigin}${url}"><link rel="icon" href="/assets/icon.png" type="image/png">
+<meta name="theme-color" content="#f5fafe" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101b24" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:image" content="${siteOrigin}/assets/icon.png?v=${assetVer}"><meta property="og:url" content="${siteOrigin}${url}">
+<link rel="canonical" href="${siteOrigin}${url}"><link rel="icon" href="/assets/favicon.png?v=${assetVer}" type="image/png"><link rel="apple-touch-icon" href="/assets/icon.png?v=${assetVer}">
 <script>(function(){try{var t=localStorage.getItem('maapetit-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')})()</script>
-<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>`;
+<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles.css?v=${assetVer}"><script src="/app.js?v=${assetVer}" defer></script>`;
 
 const shell = (title, description, url, body, activePage = "", lang = "zh-CN") =>
   `<!doctype html><html lang="${lang}"><head>${head(title, description, url, lang)}</head><body>${icons}${header(activePage)}${body}${footer}</body></html>`;
@@ -113,6 +124,7 @@ const dateText = snapshot
   ? new Date(snapshot.published_at).toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai" })
   : "";
 const homeBody = (await readFile(path.join(root, "src", "home.html"), "utf8"))
+  .replaceAll("{{ASSET_VER}}", assetVer)
   .replaceAll("{{DOWNLOAD_URL}}", escapeHtml(snapshot?.assets[0].browser_download_url || releasesUrl))
   .replaceAll("{{VERSION}}", escapeHtml(snapshot?.tag_name || "最新版本"))
   .replaceAll("{{SIZE}}", snapshot ? `${sizeMb} MB` : "")
@@ -230,18 +242,22 @@ await writeFile(
     "页面未找到 · MaaPetit",
     "返回 MaaPetit 首页。",
     "/",
-    `<main id="main" class="not-found wrap"><svg class="not-found__star" aria-hidden="true"><use href="#i-star"></use></svg><h1>这颗星球迷路了</h1><p>没有找到这个页面，先回星布谷地首页看看吧。</p><a class="btn btn--gold" href="/">回到首页</a></main>`,
+    `<main id="main" class="not-found wrap"><svg class="not-found__icon" aria-hidden="true"><use href="#i-planet"></use></svg><h1>这颗星球迷路了</h1><p>没有找到这个页面，先回星布谷地首页看看吧。</p><a class="btn btn--gold" href="/">回到首页</a></main>`,
   ),
 );
 
 // ---- Static assets
 await cp(path.join(root, "src", "styles.css"), path.join(output, "styles.css"));
 await cp(path.join(root, "src", "app.js"), path.join(output, "app.js"));
-await cp(path.join(source, "resource", "icon.png"), path.join(output, "assets", "icon.png"));
 for (const file of await readdir(path.join(source, "docs", "images"))) {
+  if (file.toLowerCase() === "icon.png") continue;
   if (/\.(png|webp|jpg|svg)$/i.test(file))
     await cp(path.join(source, "docs", "images", file), path.join(output, "assets", file));
 }
+await cp(path.join(source, "resource", "icon.png"), path.join(output, "assets", "icon.png"));
+await cp(path.join(source, "client", "public", "favicon.png"), path.join(output, "assets", "favicon.png")).catch(() =>
+  cp(path.join(source, "resource", "icon.png"), path.join(output, "assets", "favicon.png")),
+);
 await writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`);
 await writeFile(
   path.join(output, "sitemap.xml"),

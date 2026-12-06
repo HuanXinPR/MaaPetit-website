@@ -5,6 +5,7 @@ const themeButton = document.querySelector("[data-theme-toggle]");
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const currentTheme = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
 const previewImage = document.querySelector("[data-preview-image]");
+const previewCaption = document.querySelector("[data-preview-caption]");
 const previewTabs = [...document.querySelectorAll(".shot__tab")];
 const syncPreviewImage = () => {
   const active = previewTabs.find((tab) => tab.classList.contains("is-active"));
@@ -12,6 +13,9 @@ const syncPreviewImage = () => {
   const dark = currentTheme() === "dark";
   const nextSrc = (dark && active.dataset.previewDarkSrc) || active.dataset.previewSrc;
   if (nextSrc && previewImage.getAttribute("src") !== nextSrc) previewImage.src = nextSrc;
+  if (previewCaption && active.dataset.previewCaption) {
+    previewCaption.textContent = active.dataset.previewCaption;
+  }
 };
 const syncThemeButton = () => {
   if (themeButton) {

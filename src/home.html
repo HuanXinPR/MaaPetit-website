@@ -1,18 +1,18 @@
 <main id="main">
   <section class="hero" id="download" aria-labelledby="hero-title">
     <div class="hero__sky" aria-hidden="true">
-      <span class="hero__twinkle" style="--x:8%;--y:16%;--s:12px;--d:0s"></span>
-      <span class="hero__twinkle" style="--x:23%;--y:8%;--s:7px;--d:1.1s"></span>
-      <span class="hero__twinkle" style="--x:40%;--y:19%;--s:9px;--d:2.2s"></span>
-      <span class="hero__twinkle" style="--x:54%;--y:9%;--s:6px;--d:.6s"></span>
-      <span class="hero__twinkle" style="--x:72%;--y:13%;--s:10px;--d:1.7s"></span>
-      <span class="hero__twinkle" style="--x:91%;--y:18%;--s:8px;--d:.3s"></span>
+      <span class="hero__twinkle" style="--x:7%;--y:16%;--s:12px;--d:0s"></span>
+      <span class="hero__twinkle" style="--x:22%;--y:8%;--s:7px;--d:1.1s"></span>
+      <span class="hero__twinkle" style="--x:39%;--y:18%;--s:9px;--d:2.2s"></span>
+      <span class="hero__twinkle" style="--x:55%;--y:9%;--s:6px;--d:.6s"></span>
+      <span class="hero__twinkle" style="--x:73%;--y:14%;--s:10px;--d:1.7s"></span>
+      <span class="hero__twinkle" style="--x:91%;--y:20%;--s:8px;--d:.3s"></span>
     </div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="hero__eyebrow"><svg aria-hidden="true"><use href="#i-star"></use></svg>星布谷地 PC 端小助手</p>
+        <p class="hero__eyebrow"><svg aria-hidden="true"><use href="#i-planet"></use></svg>星布谷地 PC 端小助手</p>
         <h1 id="hero-title"><em>星布谷地</em>这么大，<br>琐事交给小助手。</h1>
-        <p class="hero__lead">基于图像识别与 MaaFramework：一键包办日常领奖、3D 自动寻路、海岸与星空街市自动钓鱼及 11 项常驻探索辅助，内置农作物、花朵杂交与 165 道料理规划工作台。你只管种花、看海、逛街市~ ✨</p>
+        <p class="hero__lead">基于图像识别与 MaaFramework：一键包办日常领奖、3D 自动寻路、海岸与星空街市自动钓鱼及 11 项常驻探索辅助，内置农作物、花朵杂交与 165 道料理规划工作台。你只管种花、看海、逛街市。</p>
         <div class="hero__actions">
           <a class="btn btn--gold btn--lg" data-download href="{{DOWNLOAD_URL}}"><svg aria-hidden="true"><use href="#i-download"></use></svg>下载 Windows 版</a>
           <a class="btn btn--glass btn--lg" href="#start">第一次用？看这里</a>
@@ -23,77 +23,99 @@
       </div>
 
       <div class="stage" aria-hidden="true">
-        <svg class="stage__scene" viewBox="0 0 600 640" fill="none">
+        <svg class="stage__scene" viewBox="0 0 600 620" fill="none">
           <defs>
-            <linearGradient id="planetSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3c8eb5"/>
-              <stop offset=".52" stop-color="#7bc3d6"/>
-              <stop offset="1" stop-color="#d8f0ec"/>
-            </linearGradient>
-            <linearGradient id="sunGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fae3ad"/>
-              <stop offset="1" stop-color="#c39246"/>
-            </linearGradient>
-            <linearGradient id="seaHorizon" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#5db4cb" stop-opacity=".62"/>
-              <stop offset="1" stop-color="#2e7e99" stop-opacity=".18"/>
-            </linearGradient>
-            <radialGradient id="dais" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/>
-              <stop offset=".7" stop-color="#cde9f2" stop-opacity=".48"/>
-              <stop offset="1" stop-color="#cde9f2" stop-opacity="0"/>
+            <radialGradient id="planetGlow" cx=".5" cy=".45" r=".52">
+              <stop offset="0" stop-color="var(--stage-core)" stop-opacity=".95"/>
+              <stop offset=".58" stop-color="var(--stage-mid)" stop-opacity=".68"/>
+              <stop offset="1" stop-color="var(--stage-edge)" stop-opacity="0"/>
             </radialGradient>
-            <radialGradient id="halo" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#fff8e8" stop-opacity=".75"/>
-              <stop offset="1" stop-color="#fff8e8" stop-opacity="0"/>
+            <linearGradient id="planetDisc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--disc-1)"/>
+              <stop offset=".55" stop-color="var(--disc-2)"/>
+              <stop offset="1" stop-color="var(--disc-3)"/>
+            </linearGradient>
+            <linearGradient id="orbitGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff0c2"/>
+              <stop offset=".5" stop-color="#dfb05c"/>
+              <stop offset="1" stop-color="#9ad4eb"/>
+            </linearGradient>
+            <linearGradient id="seaWave" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--wave-1)" stop-opacity=".62"/>
+              <stop offset="1" stop-color="var(--wave-2)" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="stageBase" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="var(--base-1)" stop-opacity=".82"/>
+              <stop offset=".68" stop-color="var(--base-2)" stop-opacity=".28"/>
+              <stop offset="1" stop-color="var(--base-2)" stop-opacity="0"/>
             </radialGradient>
-            <filter id="soft" x="-30%" y="-60%" width="160%" height="220%" filterUnits="objectBoundingBox">
-              <feGaussianBlur stdDeviation="10"/>
+            <filter id="cloudBlur" x="-25%" y="-40%" width="150%" height="180%">
+              <feGaussianBlur stdDeviation="12"/>
             </filter>
           </defs>
-          <!-- Planetary observatory window & side arches -->
-          <path d="M122 524V222c0-104 80-182 178-182s178 78 178 182v302Z" fill="url(#planetSky)"/>
-          <path d="M14 524V322c0-54 32-92 74-92 8 0 16 1 22 4v290Z" fill="url(#planetSky)" opacity=".82"/>
-          <path d="M586 524V322c0-54 32-92 74-92 8 0 16 1 22 4v290Z" fill="url(#planetSky)" opacity=".82"/>
-          <!-- Starfield -->
-          <g fill="#fffbe8">
-            <circle cx="196" cy="144" r="2"/><circle cx="268" cy="88" r="1.4"/><circle cx="352" cy="82" r="1.8"/>
-            <circle cx="424" cy="148" r="1.4"/><circle cx="170" cy="236" r="1.3"/><circle cx="444" cy="240" r="1.6"/>
-            <circle cx="60" cy="284" r="1.4"/><circle cx="540" cy="294" r="1.5"/>
+
+          <!-- Atmospheric starlight halo -->
+          <circle cx="300" cy="292" r="268" fill="url(#planetGlow)"/>
+
+          <!-- Miniature planet celestial dome -->
+          <circle cx="300" cy="288" r="204" fill="url(#planetDisc)" stroke="url(#orbitGold)" stroke-width="1.6" stroke-opacity=".75"/>
+          <circle cx="300" cy="288" r="222" stroke="url(#orbitGold)" stroke-width="1" stroke-dasharray="3 7" stroke-opacity=".55"/>
+
+          <!-- Constellation dots inside dome -->
+          <g fill="#fffdf0" opacity=".88">
+            <circle cx="176" cy="186" r="2.2"/><circle cx="232" cy="134" r="1.5"/><circle cx="378" cy="128" r="2"/>
+            <circle cx="436" cy="184" r="1.6"/><circle cx="152" cy="290" r="1.5"/><circle cx="456" cy="278" r="1.8"/>
+            <circle cx="206" cy="408" r="1.4"/><circle cx="412" cy="396" r="1.6"/>
           </g>
-          <!-- Planetary orbit rings -->
-          <ellipse cx="300" cy="300" rx="224" ry="72" transform="rotate(-14 300 300)" stroke="url(#sunGold)" stroke-width="1.6" stroke-dasharray="6 8" opacity=".7"/>
-          <ellipse cx="300" cy="300" rx="188" ry="56" transform="rotate(11 300 300)" stroke="#fffdf5" stroke-width="1.1" opacity=".55"/>
-          <!-- Soft coastal clouds & horizon -->
-          <g filter="url(#soft)" fill="#e8f7fb">
-            <ellipse cx="92" cy="448" rx="110" ry="38"/>
-            <ellipse cx="242" cy="466" rx="128" ry="40"/>
-            <ellipse cx="394" cy="458" rx="120" ry="40"/>
-            <ellipse cx="526" cy="474" rx="94" ry="34"/>
+          <!-- Subtle constellation lines -->
+          <path d="M176 186 232 134 276 150M378 128 436 184 456 278" stroke="#fff7dc" stroke-width=".9" stroke-opacity=".38"/>
+
+          <!-- Crescent moon in upper right sky -->
+          <path d="M430 144a20 20 0 1 1-24-24 16 16 0 0 0 24 24Z" fill="#fae3ad" opacity=".92"/>
+
+          <!-- Tilted planetary orbital rings -->
+          <ellipse cx="300" cy="292" rx="262" ry="86" transform="rotate(-17 300 292)" stroke="url(#orbitGold)" stroke-width="2" opacity=".82"/>
+          <ellipse cx="300" cy="292" rx="242" ry="72" transform="rotate(14 300 292)" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="7 7" opacity=".62"/>
+          <!-- Orbiting star satellites -->
+          <circle cx="72" cy="360" r="5" fill="#fae2a8" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="526" cy="222" r="4.5" fill="#9cdbf3" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="494" cy="368" r="3.5" fill="#fff7dc"/>
+
+          <!-- Soft coastal clouds & sea reflection -->
+          <g filter="url(#cloudBlur)" fill="var(--cloud-tint)" opacity=".72">
+            <ellipse cx="148" cy="458" rx="108" ry="34"/>
+            <ellipse cx="306" cy="472" rx="146" ry="36"/>
+            <ellipse cx="458" cy="462" rx="102" ry="32"/>
           </g>
-          <path d="M122 478c52-14 118-10 178 4 62 14 126 12 178-6v48H122Z" fill="url(#seaHorizon)"/>
-          <g fill="#f7fdff" opacity=".94">
-            <path d="M18 506c4-24 32-36 54-24 10-22 44-22 54 2 18-6 36 2 40 22H18Z"/>
-            <path d="M184 512c6-28 40-42 64-28 12-30 66-32 82 2 24-8 50 4 56 26H184Z"/>
-            <path d="M438 508c4-22 32-34 52-22 10-22 44-20 54 2 16-6 34 2 38 20H438Z"/>
-          </g>
-          <!-- Brass observatory frame -->
-          <path d="M122 524V222c0-104 80-182 178-182s178 78 178 182v302" stroke="url(#sunGold)" stroke-width="4"/>
-          <path d="M134 524V224c0-96 74-170 166-170s166 74 166 170v300" stroke="url(#sunGold)" stroke-width="1" opacity=".75"/>
-          <path d="M14 524V322c0-54 32-92 74-92 8 0 16 1 22 4v290" stroke="url(#sunGold)" stroke-width="3"/>
-          <path d="M586 524V322c0-54 32-92 74-92 8 0 16 1 22 4v290" stroke="url(#sunGold)" stroke-width="3"/>
-          <!-- Round starlight platform -->
-          <ellipse cx="300" cy="540" rx="284" ry="70" fill="url(#dais)"/>
-          <ellipse cx="300" cy="536" rx="232" ry="52" stroke="url(#sunGold)" stroke-width="2.5"/>
-          <ellipse cx="300" cy="536" rx="196" ry="41" stroke="url(#sunGold)" stroke-width="1" opacity=".7"/>
-          <ellipse cx="300" cy="536" rx="118" ry="23" fill="#fff" fill-opacity=".5"/>
-          <circle cx="300" cy="290" r="210" fill="url(#halo)"/>
+          <path d="M108 456c64-18 130-14 192 2 62 16 128 14 192-4v54H108Z" fill="url(#seaWave)"/>
+          <ellipse cx="300" cy="524" rx="240" ry="52" fill="url(#stageBase)"/>
+          <ellipse cx="300" cy="520" rx="164" ry="26" stroke="url(#orbitGold)" stroke-width="1.4" opacity=".65"/>
         </svg>
-        <img class="stage__icon" src="/assets/icon.png" alt="" width="300" height="300" fetchpriority="high">
+
+        <div class="stage__medallion">
+          <div class="stage__ring"></div>
+          <img class="stage__icon" src="/assets/icon.png?v={{ASSET_VER}}" alt="" width="248" height="248" fetchpriority="high">
+        </div>
+
+        <div class="stage__pill stage__pill--a">
+          <svg aria-hidden="true"><use href="#i-fish"></use></svg>
+          <span>三场景自动钓鱼</span>
+        </div>
+        <div class="stage__pill stage__pill--b">
+          <svg aria-hidden="true"><use href="#i-flower"></use></svg>
+          <span>三大规划工作台</span>
+        </div>
+        <div class="stage__pill stage__pill--c">
+          <svg aria-hidden="true"><use href="#i-assist"></use></svg>
+          <span>11 项常驻辅助</span>
+        </div>
+
         <svg class="stage__spark stage__spark--a"><use href="#i-star"></use></svg>
         <svg class="stage__spark stage__spark--b"><use href="#i-star"></use></svg>
         <svg class="stage__spark stage__spark--c"><use href="#i-star"></use></svg>
-        <span class="petal petal--a"></span><span class="petal petal--b"></span><span class="petal petal--c"></span>
+        <span class="feather feather--a"></span>
+        <span class="feather feather--b"></span>
+        <span class="feather feather--c"></span>
       </div>
     </div>
     <div class="wave wave--hem" aria-hidden="true"></div>
@@ -102,24 +124,29 @@
   <section class="daily wrap reveal" aria-labelledby="daily-title">
     <header class="section-head">
       <p class="kicker">界面一览</p>
-      <h2 id="daily-title">日常、挂机与规划，<br>一屏全搞定！</h2>
+      <h2 id="daily-title">日常、挂机与规划，<br>一屏全搞定。</h2>
     </header>
     <div class="daily__body">
       <figure class="shot">
         <div class="shot__tabs" role="tablist" aria-label="界面功能预览">
-          <button type="button" class="shot__tab is-active" role="tab" aria-selected="true" data-preview-src="/assets/overview-light.png" data-preview-dark-src="/assets/overview-dark.png" data-preview-alt="MaaPetit 主界面：左侧排好日常与钓鱼任务，右侧展示日切倒计时、快捷工作台与常驻辅助">主界面</button>
-          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/fishing-coastal.png" data-preview-alt="海岸巡逻自动钓鱼：支持全部、金边优先或仅金边策略，自动吃食物与汇总渔获">自动钓鱼</button>
-          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/resident-assist.png" data-preview-alt="常驻辅助二级分类管理弹窗：11 项探索与生活辅助随手开关">常驻辅助</button>
-          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/crop-workbench.png" data-preview-alt="农作物与堆肥规划工作台：17 种作物与 68 种焕彩果王诱变速查与肥料桶计算器">农作物工作台</button>
-          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/flower-workbench.png" data-preview-alt="花朵杂交工作台：空间与数量双约束排阵求解器与防串色估算">花朵杂交</button>
-          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/cooking-workbench.png" data-preview-alt="料理食谱工作台：收录全量 165 道料理与手头食材反查">165 道料理</button>
+          <button type="button" class="shot__tab is-active" role="tab" aria-selected="true" data-preview-src="/assets/overview-light.png" data-preview-dark-src="/assets/overview-dark.png" data-preview-caption="左侧排好日常与钓鱼预设，右侧展示日切倒计时、三大规划工作台入口与常驻辅助开关。" data-preview-alt="MaaPetit 主界面：左侧排好日常与钓鱼任务，右侧展示日切倒计时、快捷工作台与常驻辅助">主界面</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/fishing-coastal.png" data-preview-caption="海岸巡逻自动钓鱼：支持全部、金边优先或仅金边策略，自动吃食物并统计本轮渔获。" data-preview-alt="海岸巡逻自动钓鱼：支持全部、金边优先或仅金边策略，自动吃食物与汇总渔获">自动钓鱼</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/resident-assist.png" data-preview-caption="常驻探索辅助：默认 F9 一键启停，按对话、探索、钓鱼、节奏与领奖自由开关。" data-preview-alt="常驻辅助管理界面：11 项探索与生活辅助随手开关">常驻辅助</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/crop-workbench.png" data-preview-caption="农作物与堆肥工作台：17 种作物、68 种焕彩果王诱变阵与保底计数一屏速查。" data-preview-alt="农作物与堆肥规划工作台：17 种作物与 68 种焕彩果王诱变速查">农作物工作台</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/crop-fertilizer.png" data-preview-caption="肥料桶隐藏 N-P-K 精准配比：一键给出零溢出凑档方案，省心堆出精品提质肥。" data-preview-alt="肥料桶 N-P-K 零溢出配比计算器">肥料桶配肥</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/flower-workbench.png" data-preview-caption="花朵杂交工作台：空间与数量双约束排阵求解器，支持地形涂抹、防串色与期望产出估算。" data-preview-alt="花朵杂交工作台：空间与数量双约束排阵求解器与防串色估算">花朵杂交</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/cooking-pantry.png" data-preview-caption="165 道料理食谱与手头食材反查：勾选背包现有食材，立刻筛出能做的续航高性价比料理。" data-preview-alt="料理食谱工作台：收录全量 165 道料理与手头食材反查">165 道料理</button>
+          <button type="button" class="shot__tab" role="tab" aria-selected="false" data-preview-src="/assets/settings-appearance.png" data-preview-caption="内置中英双语、浅色 / 深色模式与 8 套主题配色（含「鹊可羽蓝」与「星布谷地」）。" data-preview-alt="外观设置：多语言、深浅主题与 8 套强调色">多套主题</button>
         </div>
-        <div class="shot__frame"><img data-preview-image src="/assets/overview-light.png" alt="MaaPetit 主界面：左侧排好日常与钓鱼任务，右侧展示日切倒计时、快捷工作台与常驻辅助" width="1440" height="900" loading="lazy"></div>
+        <div class="shot__frame">
+          <img data-preview-image src="/assets/overview-light.png" alt="MaaPetit 主界面：左侧排好日常与钓鱼任务，右侧展示日切倒计时、快捷工作台与常驻辅助" width="1440" height="900" loading="lazy">
+        </div>
+        <figcaption class="shot__caption" data-preview-caption>左侧排好日常与钓鱼预设，右侧展示日切倒计时、三大规划工作台入口与常驻辅助开关。</figcaption>
       </figure>
       <ul class="callouts">
         <li><span class="callouts__n">1</span><div><h3>看板与定时全到位</h3><p>06:00 日切与格连菜市 12:00 / 20:00 刷价倒计时抬头可见，支持多配置页签、定时执行与运行结果推送。</p></div></li>
         <li><span class="callouts__n">2</span><div><h3>前后台按需切换</h3><p>纯界面领奖任务可在后台静默运行；自动钓鱼支持收线防断线与跨日弹窗自动清理，挂机不中断。</p></div></li>
-        <li><span class="callouts__n">3</span><div><h3>三大工作台离线秒查</h3><p>种菜、杂交花阵、手头食材反查料理全部内置在客户端右侧，不切网页、不卡游戏！</p></div></li>
+        <li><span class="callouts__n">3</span><div><h3>三大工作台离线秒查</h3><p>种菜、杂交花阵、手头食材反查料理全部内置在客户端右侧，不切网页、不卡游戏。</p></div></li>
       </ul>
     </div>
   </section>
@@ -127,9 +154,9 @@
   <section class="spotlight" id="fishing" aria-labelledby="fishing-title">
     <div class="wrap spotlight__inner reveal">
       <div class="spotlight__copy">
-        <p class="kicker kicker--light">招牌功能</p>
-        <h2 id="fishing-title">多场景自动钓鱼，<br>海岸街市全拿捏！</h2>
-        <p class="spotlight__lead">覆盖海岸巡逻、星空街市拱桥巡航与淡水定点垂钓三大模式。自动识鱼影、闭环瞄准抛竿、红线张力卸力防断线、零饥饿自动吃食物，收竿后自动汇总本轮渔获~ 🎣</p>
+        <p class="kicker kicker--light"><svg aria-hidden="true"><use href="#i-fish"></use></svg>招牌功能</p>
+        <h2 id="fishing-title">多场景自动钓鱼，<br>海岸街市全拿捏。</h2>
+        <p class="spotlight__lead">覆盖海岸巡逻、星空街市拱桥巡航与淡水定点垂钓三大模式。自动识鱼影、闭环瞄准抛竿、红线张力卸力防断线、零饥饿自动吃食物，收竿后自动汇总本轮渔获。</p>
         <ol class="flow">
           <li><strong>海岸巡逻钓鱼</strong><span>沿深水分界线往返巡逻，支持按全部 / 金边优先 / 仅金边筛选鱼影，遇礁石或栈桥尽头自动掉头续跑。</span></li>
           <li><strong>星空街市绕桥钓鱼</strong><span>围绕街市拱桥四个桥角按 H 形路线往返巡航，内置运河专属识鱼、抢鱼回避与浮漂防游走实时收竿。</span></li>
@@ -150,46 +177,67 @@
   <section class="features wrap reveal" id="features" aria-labelledby="features-title">
     <header class="section-head">
       <p class="kicker">核心模块</p>
-      <h2 id="features-title">星球日常与规划，都安排妥了！</h2>
+      <h2 id="features-title">星球日常与规划，都安排妥了。</h2>
     </header>
     <div class="tags">
       <article class="tag tag--wide">
-        <p class="tag__name">日常与福利</p>
-        <h3>每天的红点，一键清空！</h3>
-        <p>自动完成飞件箱领取、活动中心签到与领奖、络米足迹手册、万象收藏、星空街市每日交游领奖以及兑换码批量兑换；支持自动启停游戏，纯界面领奖任务还可后台运行~ ✅</p>
+        <div class="tag__head">
+          <span class="tag__icon tag__icon--sky" aria-hidden="true"><svg><use href="#i-daily"></use></svg></span>
+          <p class="tag__name">日常与福利</p>
+        </div>
+        <h3>每天的红点，一键清空</h3>
+        <p>自动完成飞件箱领取、活动中心签到与领奖、络米足迹手册、万象收藏、星空街市每日交游领奖以及兑换码批量兑换；支持自动启停游戏，纯界面领奖任务还可后台静默运行。</p>
       </article>
       <article class="tag">
-        <p class="tag__name">3D 自动寻路</p>
-        <h3>追踪信标，自己跑过去！</h3>
-        <p>自动奔跑、冲刺、翻越低矮障碍并绕上栈桥台阶，可一键找艾莎莎尼传送至星空街市，或自动前往任意指定友邻身边。🗺️</p>
+        <div class="tag__head">
+          <span class="tag__icon tag__icon--teal" aria-hidden="true"><svg><use href="#i-compass"></use></svg></span>
+          <p class="tag__name">3D 自动寻路</p>
+        </div>
+        <h3>追踪信标，自己跑过去</h3>
+        <p>自动奔跑、冲刺、翻越低矮障碍并绕上栈桥台阶，可一键找艾莎莎尼传送至星空街市，或自动前往任意指定友邻身边。</p>
       </article>
       <article class="tag">
-        <p class="tag__name">农作物与堆肥工作台</p>
-        <h3>焕彩果王 &amp; 零溢出凑档！</h3>
-        <p>涵盖 17 种作物与 68 种焕彩果王九宫格颜色诱变速查与保底计数、肥料桶隐藏 N-P-K 零溢出计算器、格连菜市行情与 153 种果实图鉴。🌱</p>
+        <div class="tag__head">
+          <span class="tag__icon tag__icon--leaf" aria-hidden="true"><svg><use href="#i-sprout"></use></svg></span>
+          <p class="tag__name">农作物与堆肥工作台</p>
+        </div>
+        <h3>焕彩果王 &amp; 零溢出凑档</h3>
+        <p>涵盖 17 种作物与 68 种焕彩果王九宫格颜色诱变速查与保底计数、肥料桶隐藏 N-P-K 零溢出计算器、格连菜市行情与 153 种果实图鉴。</p>
       </article>
       <article class="tag">
-        <p class="tag__name">花朵杂交工作台</p>
-        <h3>空间与数量双约束排阵！</h3>
-        <p>覆盖常驻、星海与赛季全花系，支持多代配方反查、地形障碍涂抹、防串色排阵求解、次日产出期望分布估算与本地收集追踪。🌸</p>
+        <div class="tag__head">
+          <span class="tag__icon tag__icon--rose" aria-hidden="true"><svg><use href="#i-flower"></use></svg></span>
+          <p class="tag__name">花朵杂交工作台</p>
+        </div>
+        <h3>空间与数量双约束排阵</h3>
+        <p>覆盖常驻、星海与赛季全花系，支持多代配方反查、地形障碍涂抹、防串色排阵求解、次日产出期望分布估算与本地收集追踪。</p>
       </article>
       <article class="tag">
-        <p class="tag__name">料理食谱工作台</p>
-        <h3>全量 165 道料理一查即得！</h3>
-        <p>支持按分类、厨具、品质、恢复力气、碎钱售价与 Buff 概率多维速查，内置宽屏双栏「手头食材反查」，立马看出能做哪道菜。🍳</p>
+        <div class="tag__head">
+          <span class="tag__icon tag__icon--gold" aria-hidden="true"><svg><use href="#i-cooking"></use></svg></span>
+          <p class="tag__name">料理食谱工作台</p>
+        </div>
+        <h3>全量 165 道料理一查即得</h3>
+        <p>支持按分类、厨具、品质、恢复力气、碎钱售价与 Buff 概率多维速查，内置宽屏双栏「手头食材反查」，立马看出能做哪道菜。</p>
       </article>
       <article class="tag tag--wide tag--assist">
         <div>
-          <p class="tag__name">常驻探索辅助（11 项）</p>
-          <h3>快捷键随手开关，跑图更省手！</h3>
-          <p>默认 <code>F9</code> 或鼠标侧键一键启停，提供独立分类管理弹窗：自动对话（可避开友邻功能菜单与自定义黑名单）、自动拾取（屏蔽雪球 + 黑白名单）、自动提竿、双轨自动吃食物、自动跳跃、自动赶海、自动捕虫、星空街市自动节奏挑战、辅助做菜，以及足迹手册与万象收藏自动领取~ 🧭</p>
+          <div class="tag__head">
+            <span class="tag__icon tag__icon--sky" aria-hidden="true"><svg><use href="#i-assist"></use></svg></span>
+            <p class="tag__name">常驻探索辅助（11 项）</p>
+          </div>
+          <h3>快捷键随手开关，跑图更省手</h3>
+          <p>默认 <code>F9</code> 或鼠标侧键一键启停，提供独立分类管理弹窗：自动对话（可避开友邻功能菜单与自定义黑名单）、自动拾取（屏蔽雪球 + 黑白名单）、自动提竿、双轨自动吃食物、自动跳跃、自动赶海、自动捕虫、星空街市自动节奏挑战、辅助做菜，以及足迹手册与万象收藏自动领取。</p>
         </div>
         <img src="/assets/resident-assist.png" alt="常驻辅助分类管理弹窗" width="1440" height="900" loading="lazy">
       </article>
       <article class="tag">
-        <p class="tag__name">双语与多套主题</p>
-        <h3>颜值与省心全都要！</h3>
-        <p>内置中英双语界面、浅色 / 深色模式与 8 套配色主题（含「鹊可羽蓝」与「星布谷地」），客户端支持 Mirror酱与 GitHub 在线增量更新。🎨</p>
+        <div class="tag__head">
+          <span class="tag__icon tag__icon--indigo" aria-hidden="true"><svg><use href="#i-palette"></use></svg></span>
+          <p class="tag__name">双语与多套主题</p>
+        </div>
+        <h3>颜值与省心全都要</h3>
+        <p>内置中英双语界面、浅色 / 深色模式与 8 套配色主题（含「鹊可羽蓝」与「星布谷地」），客户端支持 Mirror酱与 GitHub 在线增量更新。</p>
       </article>
     </div>
   </section>
@@ -200,19 +248,24 @@
       <h2 id="loop-title">看懂画面，再动手。</h2>
       <p class="loop__text">MaaPetit 基于 MaaFramework 图像识别与规范模拟输入，像真人一样看着画面操作。不修改游戏文件与内存，遇错自动留存脱敏日志方便排查。</p>
     </div>
-    <ol class="loop__steps" aria-label="工作流程"><li>截图</li><li>识别</li><li>决策</li><li>执行</li></ol>
+    <ol class="loop__steps" aria-label="工作流程">
+      <li><svg aria-hidden="true"><use href="#i-camera"></use></svg><span>截图</span></li>
+      <li><svg aria-hidden="true"><use href="#i-eye"></use></svg><span>识别</span></li>
+      <li><svg aria-hidden="true"><use href="#i-sliders"></use></svg><span>决策</span></li>
+      <li><svg aria-hidden="true"><use href="#i-bolt"></use></svg><span>执行</span></li>
+    </ol>
   </section>
 
   <section class="start" id="start" aria-labelledby="start-title">
     <div class="wrap reveal">
       <header class="section-head section-head--center">
         <p class="kicker">第一次用</p>
-        <h2 id="start-title">三步开跑！</h2>
+        <h2 id="start-title">三步开跑。</h2>
       </header>
       <ol class="steps">
-        <li><span class="steps__n">i.</span><h3>完整解压，启动客户端</h3><p>下载 <code>MaaPetit-v*-win-x86_64.zip</code> 完整包并解压到独立目录，运行 <code>MaaPetit.exe</code>（若游戏以管理员运行，请同样以管理员启动）。</p></li>
-        <li><span class="steps__n">ii.</span><h3>确认 16:9 窗口与画面</h3><p>游戏设为 16:9 窗口（推荐 1920×1080 或 1280×720），关闭 HDR、显卡滤镜与第三方叠加层。</p></li>
-        <li><span class="steps__n">iii.</span><h3>选预设或开常驻辅助</h3><p>勾选日常领奖或自动钓鱼点开始，或按 <code>F9</code> 随时启停 11 项常驻辅助！</p></li>
+        <li><span class="steps__n">01</span><h3>完整解压，启动客户端</h3><p>下载 <code>MaaPetit-v*-win-x86_64.zip</code> 完整包并解压到独立目录，运行 <code>MaaPetit.exe</code>（若游戏以管理员运行，请同样以管理员启动）。</p></li>
+        <li><span class="steps__n">02</span><h3>确认 16:9 窗口与画面</h3><p>游戏设为 16:9 窗口（推荐 1920×1080 或 1280×720），关闭 HDR、显卡滤镜与第三方叠加层。</p></li>
+        <li><span class="steps__n">03</span><h3>选预设或开常驻辅助</h3><p>勾选日常领奖或自动钓鱼点开始，或按 <code>F9</code> 随时启停 11 项常驻辅助。</p></li>
       </ol>
       <div class="faq">
         <details><summary>支持哪些平台和语言？</summary><p>支持 Windows 10 / 11 x64 PC 客户端。客户端界面完整支持简体中文与 English（右上角设置 → 外观切换）；游戏内图像与文字识别默认适配简体中文 16:9 画面。</p></details>
@@ -240,36 +293,36 @@
 
   <section class="community" id="community" aria-labelledby="community-title">
     <div class="wrap reveal">
-      <h2 id="community-title">欢迎加入星布谷地社区！</h2>
-      <p class="community__lead">使用问题、功能建议与闲聊请进用户群；开发者与贡献者欢迎加入开发群一起造轮子~</p>
+      <h2 id="community-title">欢迎加入星布谷地社区</h2>
+      <p class="community__lead">使用问题、功能建议与闲聊请进用户群；开发者与贡献者欢迎加入开发群一起造轮子。</p>
       <div class="community__cards">
         <button class="contact" type="button" data-copy="1131051992">
-          <svg aria-hidden="true"><use href="#i-chat"></use></svg>
+          <span class="contact__icon" aria-hidden="true"><svg><use href="#i-qq"></use></svg></span>
           <span class="contact__text"><strong>用户 QQ 1 群</strong><span>1131051992 · 使用交流与反馈</span></span>
           <span class="contact__hint"><svg aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>复制群号</span></span>
         </button>
         <button class="contact" type="button" data-copy="1139251633">
-          <svg aria-hidden="true"><use href="#i-chat"></use></svg>
+          <span class="contact__icon contact__icon--featured" aria-hidden="true"><svg><use href="#i-qq"></use></svg></span>
           <span class="contact__text"><strong>用户 QQ 2 群（推荐）</strong><span>1139251633 · 新群位置充足</span></span>
           <span class="contact__hint"><svg aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>复制群号</span></span>
         </button>
         <button class="contact" type="button" data-copy="1136899996">
-          <svg aria-hidden="true"><use href="#i-code"></use></svg>
-          <span class="contact__text"><strong>开发 QQ 群</strong><span>1136899996 · 仅限技术开发（入群需 GitHub 验证）</span></span>
+          <span class="contact__icon" aria-hidden="true"><svg><use href="#i-code"></use></svg></span>
+          <span class="contact__text"><strong>开发 QQ 群</strong><span>1136899996 · 仅限技术开发（需 GitHub 验证）</span></span>
           <span class="contact__hint"><svg aria-hidden="true"><use href="#i-copy"></use></svg><span data-copy-label>复制群号</span></span>
         </button>
         <a class="contact" href="https://github.com/architect9331/MaaPetit" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#i-github"></use></svg>
+          <span class="contact__icon" aria-hidden="true"><svg><use href="#i-github"></use></svg></span>
           <span class="contact__text"><strong>GitHub 仓库</strong><span>看源码 · 点个 Star<span data-stars></span></span></span>
           <span class="contact__hint"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
         <a class="contact" href="https://github.com/architect9331/MaaPetit/issues" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#i-bug"></use></svg>
+          <span class="contact__icon" aria-hidden="true"><svg><use href="#i-bug"></use></svg></span>
           <span class="contact__text"><strong>问题反馈</strong><span>提交 GitHub Issue</span></span>
           <span class="contact__hint"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
         <a class="contact" href="https://qqbot.maanikki.cn/dev-verify" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+          <span class="contact__icon" aria-hidden="true"><svg><use href="#i-shield"></use></svg></span>
           <span class="contact__text"><strong>开发群验证入口</strong><span>GitHub 开发者身份验证解禁</span></span>
           <span class="contact__hint"><svg aria-hidden="true"><use href="#i-arrow"></use></svg></span>
         </a>
