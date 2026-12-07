@@ -9,6 +9,7 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "5.3.0",
     "@fontsource/noto-serif-sc": "5.3.1",
+    "@fontsource/saira-condensed": "5.3.1",
     "marked": "17.0.1"
   },
   "devDependencies": {
