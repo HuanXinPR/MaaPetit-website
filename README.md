@@ -1,6 +1,6 @@
 # MaaPetit 官网
 
-官网地址：https://maapetit.com，静态页面托管于 Cloudflare Workers Static Assets（`maapetit-website`），DNS 由 Cloudflare 管理。软件源码与文档维护在 [MaaPetit](https://github.com/architect9331/MaaPetit)。
+官网地址：[https://maapetit.com](https://maapetit.com)，静态页面托管于 Cloudflare Workers Static Assets（`maapetit-website`），DNS 由 Cloudflare 管理。软件源码与文档维护在 [MaaPetit](https://github.com/architect9331/MaaPetit)。
 
 ## 本地构建与预览
 
